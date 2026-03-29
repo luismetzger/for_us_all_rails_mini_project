@@ -1,0 +1,60 @@
+<h1 class="mb-4">Time-Off Request #<%= @time_off_request.id %></h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Employee</dt>
+      <dd class="col-sm-9"><%= @time_off_request.user.full_name %></dd>
+
+      <dt class="col-sm-3">Type</dt>
+      <dd class="col-sm-9"><%= @time_off_request.time_off_type.name %></dd>
+
+      <dt class="col-sm-3">Dates</dt>
+      <dd class="col-sm-9"><%= @time_off_request.start_date %> to <%= @time_off_request.end_date %> (<%= @time_off_request.duration_days %> days)</dd>
+
+      <dt class="col-sm-3">Status</dt>
+      <dd class="col-sm-9"><%= render partial: "shared/status_badge", locals: { status: @time_off_request.status } %></dd>
+
+      <dt class="col-sm-3">Reason</dt>
+      <dd class="col-sm-9"><%= @time_off_request.reason.presence || "—" %></dd>
+
+      <% if @time_off_request.approver %>
+        <dt class="col-sm-3">Decided by</dt>
+        <dd class="col-sm-9"><%= @time_off_request.approver.full_name %> at <%= @time_off_request.approved_at&.strftime("%Y-%m-%d %H:%M") %></dd>
+      <% end %>
+    </dl>
+  </div>
+</div>
+
+<div class="d-flex gap-2">
+  <% if @time_off_request.pending? && @time_off_request.user_id == current_user.id %>
+    <a href="<%= edit_time_off_request_path(@time_off_request) %>" class="btn btn-warning">Edit</a>
+    <%= button_to "Cancel", time_off_request_path(@time_off_request), method: :delete, class: "btn btn-danger", data: { turbo_confirm: "Are you sure?" } %>
+  <% end %>
+  <% policy = TimeOffRequestPolicy.new(current_user, @time_off_request) %>
+  <% if @time_off_request.pending? && policy.approve? %>
+    <%= button_to "Approve", approve_approval_path(@time_off_request), method: :post, class: "btn btn-success" %>
+    <%= button_to "Deny", deny_approval_path(@time_off_request), method: :post, class: "btn btn-danger" %>
+  <% end %>
+  <a href="<%= time_off_requests_path %>" class="btn btn-outline-secondary">Back</a>
+</div>
+
+<% if @time_off_request.approvals.any? %>
+  <h5 class="mt-4">Approval History</h5>
+  <table class="table">
+    <thead>
+      <tr><th>Date</th><th>By</th><th>From</th><th>To</th><th>Comment</th></tr>
+    </thead>
+    <tbody>
+      <% @time_off_request.approvals.order(created_at: :desc).each do |a| %>
+        <tr>
+          <td><%= a.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+          <td><%= a.approver.full_name %></td>
+          <td><%= a.previous_status %></td>
+          <td><%= a.new_status %></td>
+          <td><%= a.comment.presence || "—" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

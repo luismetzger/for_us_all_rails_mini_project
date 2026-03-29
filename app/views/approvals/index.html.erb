@@ -1,0 +1,35 @@
+<h1 class="mb-4">Pending Approvals</h1>
+
+<% if @pending_requests.any? %>
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Department</th>
+        <th>Type</th>
+        <th>Dates</th>
+        <th>Days</th>
+        <th>Reason</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @pending_requests.each do |req| %>
+        <tr>
+          <td><%= req.user.full_name %></td>
+          <td><%= req.user.department.name %></td>
+          <td><%= req.time_off_type.name %></td>
+          <td><%= req.start_date %> — <%= req.end_date %></td>
+          <td><%= req.duration_days %></td>
+          <td><%= truncate(req.reason.to_s, length: 50) %></td>
+          <td class="d-flex gap-1">
+            <%= button_to "Approve", approve_approval_path(req), method: :post, class: "btn btn-success btn-sm" %>
+            <%= button_to "Deny", deny_approval_path(req), method: :post, class: "btn btn-danger btn-sm" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="text-muted">No pending requests to review.</p>
+<% end %>

@@ -1,0 +1,7 @@
+<% badge_class = case status
+  when "pending"  then "bg-warning text-dark"
+  when "approved" then "bg-success"
+  when "denied"   then "bg-danger"
+  else "bg-secondary"
+end %>
+<span class="badge <%= badge_class %>"><%= status.capitalize %></span>
