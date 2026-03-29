@@ -31,7 +31,7 @@ services:
 
   app:
     build: .
-    command: bash -c "mkdir -p /tmp/pids && bin/rails db:prepare && bin/rails server -b 0.0.0.0"
+    command: bash -c "mkdir -p /tmp/pids && bin/rails db:prepare && bin/rails tailwindcss:build && bin/rails server -b 0.0.0.0"
     volumes:
       - .:/rails
       - bundle_cache:/usr/local/bundle
