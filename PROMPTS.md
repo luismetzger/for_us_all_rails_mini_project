@@ -1318,3 +1318,13 @@ All prompts below were issued in Cursor (IDE) using Claude as the backing model.
 - Tool: Cursor + Claude
 - Purpose: Updated README.md to reflect current tech stack (Tailwind CSS + Hotwire instead of Bootstrap), added local CI check commands, added comprehensive manual verification steps for the team covering authentication, dashboard, CRUD, validations, approval workflow, authorization, and API docs. Updated PROMPTS.md with prompts 25–28.
 - Date: 2026-03-29
+
+### Prompt 29 — Gap Analysis Against Requirements
+- Tool: Cursor + Claude
+- Purpose: Full codebase analysis against the original `sr_ruby_engineer_mini_project.md` requirements. Identified 2 moderate gaps (missing mailer and job specs), 3 minor gaps (missing ApprovalPolicy spec, incomplete API CRUD specs, no plain-text email templates), and 2 acknowledged stubs (AllowanceGuard, DurationBasedRules). All core requirements confirmed met.
+- Date: 2026-03-29
+
+### Prompt 30 — Close Gaps: Mailer/Job/Policy Specs, API CRUD Specs, Text Templates
+- Tool: Cursor + Claude
+- Purpose: Addressed all identified gaps: added `TimeOffRequestMailer` spec (8 examples), `TimeOffNotificationJob` spec (6 examples), `ApprovalPolicy` spec (3 examples), API show/update/destroy request specs (10 examples), and plain-text `.text.erb` mailer templates. Total examples increased from 134 to 168, all passing.
+- Date: 2026-03-29

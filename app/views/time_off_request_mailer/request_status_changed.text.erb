@@ -1,0 +1,11 @@
+Time-Off Request <%= @event.capitalize %>
+
+Hi <%= @request.user.full_name %>,
+
+Your time-off request has been <%= @event %>.
+
+  Type:  <%= @request.time_off_type.name %>
+  Dates: <%= @request.start_date %> to <%= @request.end_date %>
+<% if @request.approver %>
+  Decided by: <%= @request.approver.full_name %>
+<% end %>

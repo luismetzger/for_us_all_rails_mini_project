@@ -1,0 +1,11 @@
+New Time-Off Request
+
+Hi <%= @manager.full_name %>,
+
+<%= @request.user.full_name %> has submitted a time-off request:
+
+  Type:   <%= @request.time_off_type.name %>
+  Dates:  <%= @request.start_date %> to <%= @request.end_date %> (<%= @request.duration_days %> days)
+  Reason: <%= @request.reason.presence || "Not provided" %>
+
+Please review this request in the approval queue.

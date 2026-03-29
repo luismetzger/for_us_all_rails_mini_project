@@ -41,6 +41,138 @@ RSpec.describe "Api::V1::TimeOffRequests", type: :request do
     end
   end
 
+  describe "GET /api/v1/time_off_requests/:id" do
+    let!(:request_record) { create(:time_off_request, user: employee, time_off_type: time_off_type) }
+
+    context "as the owner" do
+      before { sign_in employee }
+
+      it "returns the request with JSON:API structure" do
+        get "/api/v1/time_off_requests/#{request_record.id}"
+        expect(response).to have_http_status(:ok)
+        body = JSON.parse(response.body)
+        expect(body.dig("data", "id")).to eq(request_record.id)
+        expect(body.dig("data", "type")).to eq("time_off_request")
+        expect(body.dig("data", "attributes", "status")).to eq("pending")
+      end
+    end
+
+    context "as another employee" do
+      let(:other) { create(:user, department: department, manager: manager) }
+      before { sign_in other }
+
+      it "denies access" do
+        get "/api/v1/time_off_requests/#{request_record.id}"
+        expect(response).to have_http_status(:redirect)
+      end
+    end
+
+    context "as the employee's manager" do
+      before { sign_in manager }
+
+      it "returns the request" do
+        get "/api/v1/time_off_requests/#{request_record.id}"
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
+    context "when record does not exist" do
+      before { sign_in employee }
+
+      it "returns 404" do
+        get "/api/v1/time_off_requests/0"
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+  end
+
+  describe "PUT /api/v1/time_off_requests/:id" do
+    let!(:request_record) { create(:time_off_request, user: employee, time_off_type: time_off_type) }
+
+    context "as the owner with a pending request" do
+      before { sign_in employee }
+
+      it "updates the request" do
+        put "/api/v1/time_off_requests/#{request_record.id}", params: {
+          time_off_request: { reason: "Updated reason" }
+        }
+        expect(response).to have_http_status(:ok)
+        body = JSON.parse(response.body)
+        expect(body.dig("data", "attributes", "reason")).to eq("Updated reason")
+      end
+
+      it "returns 422 for invalid data" do
+        put "/api/v1/time_off_requests/#{request_record.id}", params: {
+          time_off_request: { end_date: request_record.start_date - 1.day }
+        }
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
+
+    context "as another employee" do
+      let(:other) { create(:user, department: department, manager: manager) }
+      before { sign_in other }
+
+      it "denies access" do
+        put "/api/v1/time_off_requests/#{request_record.id}", params: {
+          time_off_request: { reason: "Hacking" }
+        }
+        expect(response).to have_http_status(:redirect)
+      end
+    end
+
+    context "when request is already approved" do
+      before do
+        request_record.update_columns(status: TimeOffRequest.statuses[:approved])
+        sign_in employee
+      end
+
+      it "denies access to non-pending request" do
+        put "/api/v1/time_off_requests/#{request_record.id}", params: {
+          time_off_request: { reason: "Too late" }
+        }
+        expect(response).to have_http_status(:redirect)
+      end
+    end
+  end
+
+  describe "DELETE /api/v1/time_off_requests/:id" do
+    let!(:request_record) { create(:time_off_request, user: employee, time_off_type: time_off_type) }
+
+    context "as the owner with a pending request" do
+      before { sign_in employee }
+
+      it "deletes the request" do
+        expect {
+          delete "/api/v1/time_off_requests/#{request_record.id}"
+        }.to change(TimeOffRequest, :count).by(-1)
+        expect(response).to have_http_status(:no_content)
+      end
+    end
+
+    context "as another employee" do
+      let(:other) { create(:user, department: department, manager: manager) }
+      before { sign_in other }
+
+      it "denies access" do
+        delete "/api/v1/time_off_requests/#{request_record.id}"
+        expect(response).to have_http_status(:redirect)
+      end
+    end
+
+    context "when request is approved" do
+      before do
+        request_record.update_columns(status: TimeOffRequest.statuses[:approved])
+        sign_in employee
+      end
+
+      it "denies access to non-pending request" do
+        delete "/api/v1/time_off_requests/#{request_record.id}"
+        expect(response).to have_http_status(:redirect)
+      end
+    end
+  end
+
   describe "POST /api/v1/time_off_requests" do
     before { sign_in employee }
 
