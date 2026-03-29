@@ -1,7 +1,7 @@
-<% badge_class = case status
-  when "pending"  then "bg-warning text-dark"
-  when "approved" then "bg-success"
-  when "denied"   then "bg-danger"
-  else "bg-secondary"
+<% colors = case status
+  when "pending"  then "bg-amber-100 text-amber-800 ring-amber-600/20"
+  when "approved" then "bg-emerald-100 text-emerald-800 ring-emerald-600/20"
+  when "denied"   then "bg-red-100 text-red-800 ring-red-600/20"
+  else "bg-gray-100 text-gray-800 ring-gray-600/20"
 end %>
-<span class="badge <%= badge_class %>"><%= status.capitalize %></span>
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset <%= colors %>"><%= status.capitalize %></span>

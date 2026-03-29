@@ -11,12 +11,12 @@ module Api
 
       def authenticate_api_user!
         unless user_signed_in?
-          render json: { errors: [{ status: "401", detail: "Not authenticated" }] }, status: :unauthorized
+          render json: { errors: [ { status: "401", detail: "Not authenticated" } ] }, status: :unauthorized
         end
       end
 
       def not_found
-        render json: { errors: [{ status: "404", detail: "Record not found" }] }, status: :not_found
+        render json: { errors: [ { status: "404", detail: "Record not found" } ] }, status: :not_found
       end
 
       def render_validation_errors(record)

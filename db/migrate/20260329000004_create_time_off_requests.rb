@@ -14,6 +14,6 @@ class CreateTimeOffRequests < ActiveRecord::Migration[8.0]
     end
 
     add_index :time_off_requests, :status
-    add_index :time_off_requests, [:user_id, :start_date, :end_date], name: "idx_requests_user_dates"
+    add_index :time_off_requests, [ :user_id, :start_date, :end_date ], name: "idx_requests_user_dates"
   end
 end

@@ -1,60 +1,76 @@
-<h1 class="mb-4">Time-Off Request #<%= @time_off_request.id %></h1>
+<div class="mx-auto max-w-3xl">
+  <div class="mb-6 flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-slate-900">Request #<%= @time_off_request.id %></h1>
+    <%= render partial: "shared/status_badge", locals: { status: @time_off_request.status } %>
+  </div>
 
-<div class="card mb-4">
-  <div class="card-body">
-    <dl class="row mb-0">
-      <dt class="col-sm-3">Employee</dt>
-      <dd class="col-sm-9"><%= @time_off_request.user.full_name %></dd>
-
-      <dt class="col-sm-3">Type</dt>
-      <dd class="col-sm-9"><%= @time_off_request.time_off_type.name %></dd>
-
-      <dt class="col-sm-3">Dates</dt>
-      <dd class="col-sm-9"><%= @time_off_request.start_date %> to <%= @time_off_request.end_date %> (<%= @time_off_request.duration_days %> days)</dd>
-
-      <dt class="col-sm-3">Status</dt>
-      <dd class="col-sm-9"><%= render partial: "shared/status_badge", locals: { status: @time_off_request.status } %></dd>
-
-      <dt class="col-sm-3">Reason</dt>
-      <dd class="col-sm-9"><%= @time_off_request.reason.presence || "—" %></dd>
-
+  <div class="rounded-xl bg-white shadow-sm ring-1 ring-slate-900/5 mb-6">
+    <dl class="divide-y divide-slate-100">
+      <div class="grid grid-cols-3 gap-4 px-6 py-4">
+        <dt class="text-sm font-medium text-slate-500">Employee</dt>
+        <dd class="col-span-2 text-sm text-slate-900"><%= @time_off_request.user.full_name %></dd>
+      </div>
+      <div class="grid grid-cols-3 gap-4 px-6 py-4">
+        <dt class="text-sm font-medium text-slate-500">Type</dt>
+        <dd class="col-span-2 text-sm text-slate-900"><%= @time_off_request.time_off_type.name %></dd>
+      </div>
+      <div class="grid grid-cols-3 gap-4 px-6 py-4">
+        <dt class="text-sm font-medium text-slate-500">Dates</dt>
+        <dd class="col-span-2 text-sm text-slate-900"><%= @time_off_request.start_date.strftime("%b %d, %Y") %> — <%= @time_off_request.end_date.strftime("%b %d, %Y") %> (<%= @time_off_request.duration_days %> days)</dd>
+      </div>
+      <div class="grid grid-cols-3 gap-4 px-6 py-4">
+        <dt class="text-sm font-medium text-slate-500">Reason</dt>
+        <dd class="col-span-2 text-sm text-slate-900"><%= @time_off_request.reason.presence || "—" %></dd>
+      </div>
       <% if @time_off_request.approver %>
-        <dt class="col-sm-3">Decided by</dt>
-        <dd class="col-sm-9"><%= @time_off_request.approver.full_name %> at <%= @time_off_request.approved_at&.strftime("%Y-%m-%d %H:%M") %></dd>
+        <div class="grid grid-cols-3 gap-4 px-6 py-4">
+          <dt class="text-sm font-medium text-slate-500">Decided by</dt>
+          <dd class="col-span-2 text-sm text-slate-900"><%= @time_off_request.approver.full_name %> on <%= @time_off_request.approved_at&.strftime("%b %d, %Y at %H:%M") %></dd>
+        </div>
       <% end %>
     </dl>
   </div>
-</div>
 
-<div class="d-flex gap-2">
-  <% if @time_off_request.pending? && @time_off_request.user_id == current_user.id %>
-    <a href="<%= edit_time_off_request_path(@time_off_request) %>" class="btn btn-warning">Edit</a>
-    <%= button_to "Cancel", time_off_request_path(@time_off_request), method: :delete, class: "btn btn-danger", data: { turbo_confirm: "Are you sure?" } %>
-  <% end %>
-  <% policy = TimeOffRequestPolicy.new(current_user, @time_off_request) %>
-  <% if @time_off_request.pending? && policy.approve? %>
-    <%= button_to "Approve", approve_approval_path(@time_off_request), method: :post, class: "btn btn-success" %>
-    <%= button_to "Deny", deny_approval_path(@time_off_request), method: :post, class: "btn btn-danger" %>
-  <% end %>
-  <a href="<%= time_off_requests_path %>" class="btn btn-outline-secondary">Back</a>
-</div>
+  <div class="flex flex-wrap items-center gap-3">
+    <% if @time_off_request.pending? && @time_off_request.user_id == current_user.id %>
+      <%= link_to "Edit", edit_time_off_request_path(@time_off_request), class: "rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-500" %>
+      <%= button_to "Cancel Request", time_off_request_path(@time_off_request), method: :delete, data: { turbo_confirm: "Are you sure you want to cancel this request?" }, class: "rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500" %>
+    <% end %>
+    <% policy = TimeOffRequestPolicy.new(current_user, @time_off_request) %>
+    <% if @time_off_request.pending? && policy.approve? %>
+      <%= button_to "Approve", approve_approval_path(@time_off_request), method: :post, class: "rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500" %>
+      <%= button_to "Deny", deny_approval_path(@time_off_request), method: :post, class: "rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500" %>
+    <% end %>
+    <%= link_to "Back to requests", time_off_requests_path, class: "rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-300 hover:bg-slate-50" %>
+  </div>
 
-<% if @time_off_request.approvals.any? %>
-  <h5 class="mt-4">Approval History</h5>
-  <table class="table">
-    <thead>
-      <tr><th>Date</th><th>By</th><th>From</th><th>To</th><th>Comment</th></tr>
-    </thead>
-    <tbody>
-      <% @time_off_request.approvals.order(created_at: :desc).each do |a| %>
-        <tr>
-          <td><%= a.created_at.strftime("%Y-%m-%d %H:%M") %></td>
-          <td><%= a.approver.full_name %></td>
-          <td><%= a.previous_status %></td>
-          <td><%= a.new_status %></td>
-          <td><%= a.comment.presence || "—" %></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% end %>
+  <% if @time_off_request.approvals.any? %>
+    <div class="mt-8">
+      <h2 class="text-lg font-semibold text-slate-900 mb-4">Approval History</h2>
+      <div class="rounded-xl bg-white shadow-sm ring-1 ring-slate-900/5 overflow-hidden">
+        <table class="min-w-full divide-y divide-slate-200">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Date</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">By</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">From</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">To</th>
+              <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Comment</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <% @time_off_request.approvals.order(created_at: :desc).each do |a| %>
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-4 text-sm text-slate-600"><%= a.created_at.strftime("%b %d, %Y %H:%M") %></td>
+                <td class="px-6 py-4 text-sm font-medium text-slate-900"><%= a.approver.full_name %></td>
+                <td class="px-6 py-4"><%= render partial: "shared/status_badge", locals: { status: a.previous_status } %></td>
+                <td class="px-6 py-4"><%= render partial: "shared/status_badge", locals: { status: a.new_status } %></td>
+                <td class="px-6 py-4 text-sm text-slate-600"><%= a.comment.presence || "—" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+</div>

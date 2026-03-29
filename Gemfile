@@ -12,6 +12,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 gem "image_processing", "~> 1.2"
 
+gem "tailwindcss-rails"
 gem "devise"
 gem "pundit"
 gem "sidekiq"

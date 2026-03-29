@@ -1,5 +1,5 @@
 class TimeOffRequestsController < ApplicationController
-  before_action :set_request, only: [:show, :edit, :update, :destroy]
+  before_action :set_request, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @requests = policy_scope.includes(:user, :time_off_type).order(created_at: :desc)

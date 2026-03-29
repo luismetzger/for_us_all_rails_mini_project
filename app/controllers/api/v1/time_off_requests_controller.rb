@@ -1,7 +1,7 @@
 module Api
   module V1
     class TimeOffRequestsController < BaseController
-      before_action :set_request, only: [:show, :update, :destroy, :approve, :deny]
+      before_action :set_request, only: [ :show, :update, :destroy, :approve, :deny ]
 
       def index
         requests = policy_scope(TimeOffRequest).includes(:user, :time_off_type)
@@ -61,7 +61,7 @@ module Api
             meta: { approval: serialize_approval(result.approval) }
           )
         else
-          render json: { errors: [{ status: "422", detail: result.error }] }, status: error_status(result.error)
+          render json: { errors: [ { status: "422", detail: result.error } ] }, status: error_status(result.error)
         end
       end
 
@@ -78,7 +78,7 @@ module Api
             meta: { approval: serialize_approval(result.approval) }
           )
         else
-          render json: { errors: [{ status: "422", detail: result.error }] }, status: error_status(result.error)
+          render json: { errors: [ { status: "422", detail: result.error } ] }, status: error_status(result.error)
         end
       end
 

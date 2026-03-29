@@ -46,7 +46,7 @@ class TimeOffRequestPolicy
       if user.admin?
         scope.all
       elsif user.manager?
-        scope.where(user_id: [user.id] + user.direct_reports.pluck(:id))
+        scope.where(user_id: [ user.id ] + user.direct_reports.pluck(:id))
       else
         scope.where(user_id: user.id)
       end

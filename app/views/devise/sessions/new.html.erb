@@ -1,0 +1,39 @@
+<div class="flex min-h-[calc(100vh-12rem)] items-center justify-center">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-slate-900">Time-Off Tracker</h1>
+      <p class="mt-2 text-sm text-slate-600">Sign in to manage your time off</p>
+    </div>
+
+    <div class="rounded-xl bg-white p-8 shadow-lg ring-1 ring-slate-900/5">
+      <h2 class="text-xl font-semibold text-slate-900 mb-6">Sign in</h2>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+        <div class="space-y-5">
+          <div>
+            <%= f.label :email, class: "block text-sm font-medium text-slate-700" %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "you@example.com", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+          </div>
+
+          <div>
+            <%= f.label :password, class: "block text-sm font-medium text-slate-700" %>
+            <%= f.password_field :password, autocomplete: "current-password", placeholder: "••••••••", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+          </div>
+
+          <% if devise_mapping.rememberable? %>
+            <div class="flex items-center">
+              <%= f.check_box :remember_me, class: "h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" %>
+              <%= f.label :remember_me, class: "ml-2 text-sm text-slate-600" %>
+            </div>
+          <% end %>
+
+          <%= f.submit "Sign in", class: "w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer" %>
+        </div>
+      <% end %>
+
+      <div class="mt-6 border-t border-slate-200 pt-4">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</div>

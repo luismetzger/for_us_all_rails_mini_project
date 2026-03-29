@@ -1,48 +1,54 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h1>Time-Off Requests</h1>
-  <a href="<%= new_time_off_request_path %>" class="btn btn-primary">New Request</a>
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">Time-Off Requests</h1>
+  <%= link_to "New Request", new_time_off_request_path, class: "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500" %>
 </div>
 
-<div class="btn-group mb-3">
-  <a href="<%= time_off_requests_path %>" class="btn btn-outline-secondary <%= 'active' unless params[:status] %>">All</a>
-  <a href="<%= time_off_requests_path(status: :pending) %>" class="btn btn-outline-warning <%= 'active' if params[:status] == 'pending' %>">Pending</a>
-  <a href="<%= time_off_requests_path(status: :approved) %>" class="btn btn-outline-success <%= 'active' if params[:status] == 'approved' %>">Approved</a>
-  <a href="<%= time_off_requests_path(status: :denied) %>" class="btn btn-outline-danger <%= 'active' if params[:status] == 'denied' %>">Denied</a>
+<div class="mb-6 flex flex-wrap gap-2">
+  <%= link_to "All", time_off_requests_path, class: "rounded-full px-4 py-1.5 text-sm font-medium #{params[:status].blank? ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50'}" %>
+  <%= link_to "Pending", time_off_requests_path(status: :pending), class: "rounded-full px-4 py-1.5 text-sm font-medium #{params[:status] == 'pending' ? 'bg-amber-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50'}" %>
+  <%= link_to "Approved", time_off_requests_path(status: :approved), class: "rounded-full px-4 py-1.5 text-sm font-medium #{params[:status] == 'approved' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50'}" %>
+  <%= link_to "Denied", time_off_requests_path(status: :denied), class: "rounded-full px-4 py-1.5 text-sm font-medium #{params[:status] == 'denied' ? 'bg-red-600 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50'}" %>
 </div>
 
 <% if @requests.any? %>
-  <table class="table table-hover">
-    <thead>
-      <tr>
-        <% if current_user.manager? || current_user.admin? %>
-          <th>Employee</th>
-        <% end %>
-        <th>Type</th>
-        <th>Start</th>
-        <th>End</th>
-        <th>Days</th>
-        <th>Status</th>
-        <th>Reason</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @requests.each do |req| %>
+  <div class="rounded-xl bg-white shadow-sm ring-1 ring-slate-900/5 overflow-hidden">
+    <table class="min-w-full divide-y divide-slate-200">
+      <thead class="bg-slate-50">
         <tr>
           <% if current_user.manager? || current_user.admin? %>
-            <td><%= req.user.full_name %></td>
+            <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Employee</th>
           <% end %>
-          <td><%= req.time_off_type.name %></td>
-          <td><%= req.start_date %></td>
-          <td><%= req.end_date %></td>
-          <td><%= req.duration_days %></td>
-          <td><%= render partial: "shared/status_badge", locals: { status: req.status } %></td>
-          <td><%= truncate(req.reason.to_s, length: 40) %></td>
-          <td><a href="<%= time_off_request_path(req) %>" class="btn btn-sm btn-outline-primary">View</a></td>
+          <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Type</th>
+          <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Start</th>
+          <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">End</th>
+          <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Days</th>
+          <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500">Reason</th>
+          <th class="px-6 py-3"></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <% @requests.each do |req| %>
+          <tr class="hover:bg-slate-50">
+            <% if current_user.manager? || current_user.admin? %>
+              <td class="px-6 py-4 text-sm font-medium text-slate-900"><%= req.user.full_name %></td>
+            <% end %>
+            <td class="px-6 py-4 text-sm text-slate-900"><%= req.time_off_type.name %></td>
+            <td class="px-6 py-4 text-sm text-slate-600"><%= req.start_date.strftime("%b %d, %Y") %></td>
+            <td class="px-6 py-4 text-sm text-slate-600"><%= req.end_date.strftime("%b %d, %Y") %></td>
+            <td class="px-6 py-4 text-sm text-slate-600"><%= req.duration_days %></td>
+            <td class="px-6 py-4"><%= render partial: "shared/status_badge", locals: { status: req.status } %></td>
+            <td class="px-6 py-4 text-sm text-slate-500 max-w-[200px] truncate"><%= req.reason %></td>
+            <td class="px-6 py-4 text-right">
+              <%= link_to "View", time_off_request_path(req), class: "text-sm font-medium text-indigo-600 hover:text-indigo-500" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% else %>
-  <p class="text-muted">No time-off requests found.</p>
+  <div class="rounded-xl bg-white px-6 py-12 text-center shadow-sm ring-1 ring-slate-900/5">
+    <p class="text-sm text-slate-500">No time-off requests found.</p>
+  </div>
 <% end %>

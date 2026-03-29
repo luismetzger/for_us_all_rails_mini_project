@@ -1,5 +1,5 @@
 class ApprovalsController < ApplicationController
-  before_action :set_request, only: [:approve, :deny]
+  before_action :set_request, only: [ :approve, :deny ]
 
   def index
     if current_user.admin?

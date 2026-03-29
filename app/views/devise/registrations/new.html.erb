@@ -1,0 +1,50 @@
+<div class="flex min-h-[calc(100vh-12rem)] items-center justify-center">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-slate-900">Time-Off Tracker</h1>
+      <p class="mt-2 text-sm text-slate-600">Create your account</p>
+    </div>
+
+    <div class="rounded-xl bg-white p-8 shadow-lg ring-1 ring-slate-900/5">
+      <h2 class="text-xl font-semibold text-slate-900 mb-6">Sign up</h2>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <%= f.label :first_name, class: "block text-sm font-medium text-slate-700" %>
+              <%= f.text_field :first_name, autofocus: true, placeholder: "First", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+            </div>
+            <div>
+              <%= f.label :last_name, class: "block text-sm font-medium text-slate-700" %>
+              <%= f.text_field :last_name, placeholder: "Last", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+            </div>
+          </div>
+
+          <div>
+            <%= f.label :email, class: "block text-sm font-medium text-slate-700" %>
+            <%= f.email_field :email, autocomplete: "email", placeholder: "you@example.com", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+          </div>
+
+          <div>
+            <%= f.label :password, class: "block text-sm font-medium text-slate-700" %>
+            <%= f.password_field :password, autocomplete: "new-password", placeholder: "Min. 6 characters", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+          </div>
+
+          <div>
+            <%= f.label :password_confirmation, class: "block text-sm font-medium text-slate-700" %>
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Confirm password", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+          </div>
+
+          <%= f.submit "Create account", class: "w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer" %>
+        </div>
+      <% end %>
+
+      <div class="mt-6 border-t border-slate-200 pt-4">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</div>
