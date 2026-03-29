@@ -1273,3 +1273,28 @@ All prompts below were issued in Cursor (IDE) using Claude as the backing model.
 - Tool: Cursor + Claude
 - Purpose: Executing all gap fixes: retroactive commits, this prompt log, README sections, service/policy specs, concern hooks, and push to GitHub.
 - Date: 2026-03-29
+
+### Prompt 20 — Confirm GitHub MCP (Session 3)
+- Tool: Cursor + Claude (GitHub MCP)
+- Purpose: Confirmed GitHub MCP connection was available for session 3.
+- Date: 2026-03-29
+
+### Prompt 21 — Tailwind UI Redesign + Hotwire + Linting
+- Tool: Cursor + Claude
+- Purpose: Planned and executed full frontend redesign: replaced Bootstrap with Tailwind CSS v4 (tailwindcss-rails gem), wired Hotwire (importmap + Turbo + Stimulus), created Stimulus controllers (flash auto-dismiss, mobile nav), generated and redesigned all Devise auth views, redesigned all application views (layout, dashboard, time-off requests, approvals, status badges) with indigo/slate color scheme. Added Devise parameter sanitizer for registration fields.
+- Date: 2026-03-29
+
+### Prompt 22 — Comprehensive HTML Request Specs
+- Tool: Cursor + Claude
+- Purpose: Requested happy path, sad path, and edge case testing for the new UI. Added 4 comprehensive HTML request spec files: authentication (sign in/up/out, invalid credentials, unauthenticated access), dashboard (employee/manager/admin views, empty states), time-off requests (full CRUD, validation errors, authorization), and approvals (index access control, approve/deny flows, cross-team authorization). 38 new examples, 133 total passing.
+- Date: 2026-03-29
+
+### Prompt 23 — RuboCop Linting + Commit + Push
+- Tool: Cursor + Claude
+- Purpose: Ran RuboCop with --autocorrect-all, fixed all 18 offenses (spacing in array literals), verified clean lint run (70 files, 0 offenses). Committed all changes and pushed to GitHub.
+- Date: 2026-03-29
+
+### Prompt 24 — Update PROMPTS.md
+- Tool: Cursor + Claude
+- Purpose: Updated PROMPTS.md to include all prompts from session 3 (prompts 20–24), documenting the Tailwind redesign, comprehensive testing, linting, and this metadata update.
+- Date: 2026-03-29
