@@ -1169,16 +1169,107 @@ and a log of all AI prompts used during development.
 
 ## Model / Settings Used
 
-- Model: _(fill in after generation)_
-- Temperature: _(fill in after generation)_
-- Date generated: _(fill in after generation)_
+- Model: Claude (via Cursor AI IDE)
+- Temperature: default
+- Date generated: 2026-03-29
 
 ---
 
 ## Iterative Prompts
 
-_Add subsequent prompts below in chronological order._
+All prompts below were issued in Cursor (IDE) using Claude as the backing model. Session 1 covered design and implementation. Session 2 covered verification, gap analysis, and fixes.
 
-### Prompt 2 — _(short title)_
-- Purpose: _(what it accomplished)_
-- Date: _(date)_
+### Prompt 1 — Initial One-Shot Design
+- Tool: Cursor + Claude
+- Purpose: Designed the full project architecture, schema, RSpec plan, Docker setup, seeds, and README outline as a single One-Shot Prompt document.
+- Date: 2026-03-29
+
+### Prompt 2 — Architecture & Structure
+- Tool: Cursor + Claude
+- Purpose: Completed the "design-architecture" todo — proposed Rails 8 app structure with API namespace, HTML controllers, Devise/Pundit auth layers, and Sidekiq jobs.
+- Date: 2026-03-29
+
+### Prompt 3 — Database Schema & Business Rules
+- Tool: Cursor + Claude
+- Purpose: Completed the "define-schema-rules" todo — designed exact models, columns, indexes, associations, enums, validations (no-past-date, overlap guard, immutable audit trail).
+- Date: 2026-03-29
+
+### Prompt 4 — RSpec Testing Plan
+- Tool: Cursor + Claude
+- Purpose: Completed the "draft-rspec" todo — designed model and request spec matrix with 3 full RSpec examples (past-date rejection, overlap detection, approval permissions).
+- Date: 2026-03-29
+
+### Prompt 5 — Docker & Infrastructure
+- Tool: Cursor + Claude
+- Purpose: Completed the "compose-infra" todo — designed Dockerfile for Rails 8 and docker-compose.yml with app, db, redis, sidekiq services.
+- Date: 2026-03-29
+
+### Prompt 6 — Seeds & Docs Outline
+- Tool: Cursor + Claude
+- Purpose: Completed the "seed-and-docs" todo — designed idempotent seeds.rb and README structure with setup, testing, API, and roles sections.
+- Date: 2026-03-29
+
+### Prompt 7 — API Docs Todo (stub)
+- Tool: Cursor + Claude
+- Purpose: Added the "api-docs" todo to the plan.
+- Date: 2026-03-29
+
+### Prompt 8 — OpenAPI Documentation
+- Tool: Cursor + Claude
+- Purpose: Completed the "api-docs" todo — chose OpenAPI 3.0 and designed the full spec skeleton with schemas, security, and paths for all API endpoints.
+- Date: 2026-03-29
+
+### Prompt 9 — Consolidate One-Shot Prompt
+- Tool: Cursor + Claude
+- Purpose: Combined all design sections (architecture, schema, RSpec, Docker, seeds, README, OpenAPI) into the cohesive One-Shot Prompt in PROMPTS.md.
+- Date: 2026-03-29
+
+### Prompt 10 — Continue Unfinished Plan
+- Tool: Cursor + Claude
+- Purpose: Resumed plan generation that was interrupted; ensured all sections were consolidated.
+- Date: 2026-03-29
+
+### Prompt 11 — Confirm Consolidation
+- Tool: Cursor + Claude
+- Purpose: Verified that all seven sections were present in the final One-Shot Prompt document.
+- Date: 2026-03-29
+
+### Prompt 12 — Proceed to Execute
+- Tool: Cursor + Claude
+- Purpose: Triggered execution phase — began implementing the application from the One-Shot Prompt.
+- Date: 2026-03-29
+
+### Prompt 13 — Execute One-Shot Prompt
+- Tool: Cursor + Claude
+- Purpose: Full implementation pass — generated all migrations, models, controllers, views, services, policies, mailers, jobs, factories, specs, seeds, Docker config, and README. Debugged and stabilized the full 51-example test suite.
+- Date: 2026-03-29
+
+### Prompt 14 — Docker Build, Seed, Tests + Swagger UI
+- Tool: Cursor + Claude
+- Purpose: Rebuilt Docker containers, re-seeded database, confirmed all 51 tests pass. Created interactive Swagger UI at /api-docs (controller + CDN-served view).
+- Date: 2026-03-29
+
+### Prompt 15 — Run Migrations for Dev and Test
+- Tool: Cursor + Claude
+- Purpose: Explicitly ran db:migrate for both development and test environments to ensure schemas were up to date.
+- Date: 2026-03-29
+
+### Prompt 16 — Gap Analysis vs Requirements
+- Tool: Cursor + Claude
+- Purpose: Compared implementation against original sr_ruby_engineer_mini_project.md requirements. Identified 7 gaps: no git commits, empty prompt log, missing README sections, missing service/policy specs, unstubbed allowance/duration hooks, blank metadata.
+- Date: 2026-03-29
+
+### Prompt 17 — Plan to Address All Gaps
+- Tool: Cursor + Claude
+- Purpose: Created execution plan for retroactive git commits, prompt logging, README updates, new specs, concern stubs, and GitHub push.
+- Date: 2026-03-29
+
+### Prompt 18 — Confirm GitHub Access
+- Tool: Cursor + Claude (GitHub MCP)
+- Purpose: Verified GitHub MCP authentication as luismetzger and confirmed remote repo exists.
+- Date: 2026-03-29
+
+### Prompt 19 — Execute Gap Fix Plan
+- Tool: Cursor + Claude
+- Purpose: Executing all gap fixes: retroactive commits, this prompt log, README sections, service/policy specs, concern hooks, and push to GitHub.
+- Date: 2026-03-29

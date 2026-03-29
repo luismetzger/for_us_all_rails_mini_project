@@ -1,4 +1,7 @@
 class TimeOffRequest < ApplicationRecord
+  include AllowanceGuard
+  include DurationBasedRules
+
   enum :status, { pending: 0, approved: 1, denied: 2 }
 
   belongs_to :user
