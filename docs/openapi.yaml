@@ -1,0 +1,215 @@
+openapi: "3.0.3"
+
+info:
+  title: Employee Time-Off Tracking API
+  version: "1.0.0"
+  description: |
+    JSON:API-style REST endpoints for managing employee time-off requests,
+    approvals, and audit trails. Authentication via Devise session cookie.
+
+servers:
+  - url: http://localhost:3000
+    description: Local development (Docker)
+
+tags:
+  - name: Authentication
+  - name: TimeOffRequests
+  - name: Approvals
+
+components:
+  schemas:
+    TimeOffRequestResource:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          example: time_off_request
+        attributes:
+          type: object
+          properties:
+            start_date:
+              type: string
+              format: date
+            end_date:
+              type: string
+              format: date
+            status:
+              type: string
+              enum: [pending, approved, denied]
+            reason:
+              type: string
+              nullable: true
+            approved_at:
+              type: string
+              format: date-time
+              nullable: true
+            created_at:
+              type: string
+              format: date-time
+        relationships:
+          type: object
+          properties:
+            user:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    type: { type: string, example: user }
+            time_off_type:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    type: { type: string, example: time_off_type }
+            approver:
+              type: object
+              properties:
+                data:
+                  nullable: true
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    type: { type: string, example: user }
+
+    ErrorResponse:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              status: { type: string }
+              source:
+                type: object
+                properties:
+                  pointer: { type: string }
+              detail: { type: string }
+
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: _timeoff_session
+
+security:
+  - cookieAuth: []
+
+paths:
+  /api/v1/time_off_requests:
+    get:
+      tags: [TimeOffRequests]
+      summary: List time-off requests (role-scoped)
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pending, approved, denied] } }
+        - { name: user_id, in: query, schema: { type: integer } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: Successful listing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TimeOffRequestResource"
+                  meta:
+                    type: object
+                    properties:
+                      total: { type: integer }
+        "401":
+          description: Not authenticated
+
+    post:
+      tags: [TimeOffRequests]
+      summary: Create a time-off request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [time_off_request]
+              properties:
+                time_off_request:
+                  type: object
+                  required: [time_off_type_id, start_date, end_date]
+                  properties:
+                    time_off_type_id: { type: integer }
+                    start_date: { type: string, format: date }
+                    end_date: { type: string, format: date }
+                    reason: { type: string }
+      responses:
+        "201":
+          description: Request created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/TimeOffRequestResource"
+        "422":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/time_off_requests/{id}/approve:
+    post:
+      tags: [Approvals]
+      summary: Approve a pending request (manager/admin)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                approval:
+                  type: object
+                  properties:
+                    comment: { type: string }
+      responses:
+        "200":
+          description: Request approved
+        "403":
+          description: Not authorized
+        "422":
+          description: Request not in pending status
+
+  /api/v1/time_off_requests/{id}/deny:
+    post:
+      tags: [Approvals]
+      summary: Deny a pending request (manager/admin)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                approval:
+                  type: object
+                  properties:
+                    comment: { type: string }
+      responses:
+        "200":
+          description: Request denied
+        "403":
+          description: Not authorized
+        "422":
+          description: Request not in pending status
