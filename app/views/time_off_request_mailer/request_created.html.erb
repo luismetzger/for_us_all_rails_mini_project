@@ -1,0 +1,9 @@
+<h2>New Time-Off Request</h2>
+<p>Hi <%= @manager.full_name %>,</p>
+<p><strong><%= @request.user.full_name %></strong> has submitted a time-off request:</p>
+<ul>
+  <li><strong>Type:</strong> <%= @request.time_off_type.name %></li>
+  <li><strong>Dates:</strong> <%= @request.start_date %> to <%= @request.end_date %> (<%= @request.duration_days %> days)</li>
+  <li><strong>Reason:</strong> <%= @request.reason.presence || "Not provided" %></li>
+</ul>
+<p>Please review this request in the approval queue.</p>
