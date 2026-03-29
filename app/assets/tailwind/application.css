@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

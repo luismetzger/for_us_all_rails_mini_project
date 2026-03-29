@@ -20,14 +20,14 @@
     <%= f.collection_select :time_off_type_id, TimeOffType.active, :id, :name, { prompt: "Select type..." }, class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
   </div>
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2" data-controller="date-sync">
     <div>
       <%= f.label :start_date, class: "block text-sm font-medium text-slate-700" %>
-      <%= f.date_field :start_date, min: Date.current, class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+      <%= f.date_field :start_date, min: Date.current, data: { date_sync_target: "start", action: "change->date-sync#syncMin" }, class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
     </div>
     <div>
       <%= f.label :end_date, class: "block text-sm font-medium text-slate-700" %>
-      <%= f.date_field :end_date, min: Date.current, class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
+      <%= f.date_field :end_date, min: time_off_request.start_date || Date.current, data: { date_sync_target: "end" }, class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none sm:text-sm" %>
     </div>
   </div>
 

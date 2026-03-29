@@ -61,6 +61,19 @@ RSpec.describe "HTML TimeOffRequests", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("New Time-Off Request")
     end
+
+    it "renders end_date with min set to today" do
+      get new_time_off_request_path
+      expect(response.body).to include("data-date-sync-target=\"end\"")
+      expect(response.body).to include("min=\"#{Date.current}\"")
+    end
+
+    it "wires date-sync Stimulus controller" do
+      get new_time_off_request_path
+      expect(response.body).to include('data-controller="date-sync"')
+      expect(response.body).to include('data-date-sync-target="start"')
+      expect(response.body).to include("date-sync#syncMin")
+    end
   end
 
   # -- CREATE --
@@ -163,6 +176,11 @@ RSpec.describe "HTML TimeOffRequests", type: :request do
       get edit_time_off_request_path(pending_request)
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Edit Time-Off Request")
+    end
+
+    it "sets end_date min to match the existing start_date" do
+      get edit_time_off_request_path(pending_request)
+      expect(response.body).to include("min=\"#{pending_request.start_date}\"")
     end
 
     it "is forbidden for approved request" do
