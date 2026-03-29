@@ -8,7 +8,7 @@ Rails 8 application for managing employee time-off requests with role-based appr
 - Managers approve or deny requests for their direct reports.
 - Admins can manage all requests across the organization.
 - Background jobs send notification emails on status changes.
-- Dual interface: Bootstrap HTML views and JSON:API REST endpoints.
+- Dual interface: Tailwind CSS HTML views and JSON:API REST endpoints.
 
 ## Tech Stack
 
@@ -19,7 +19,8 @@ Rails 8 application for managing employee time-off requests with role-based appr
 - Devise (authentication)
 - Pundit (authorization)
 - RSpec + FactoryBot (testing)
-- Bootstrap 5 (UI via CDN)
+- Tailwind CSS v4 (via tailwindcss-rails)
+- Hotwire (Turbo + Stimulus)
 - Docker + docker-compose
 
 ## Setup (Docker)
@@ -45,7 +46,16 @@ App available at http://localhost:3000.
 ## Running Tests
 
 ```bash
-docker compose exec app bundle exec rspec
+docker compose exec -e RAILS_ENV=test -e DISABLE_BOOTSNAP=1 app bundle exec rspec
+```
+
+## Running CI Checks Locally
+
+```bash
+docker compose exec app bin/brakeman --no-pager
+docker compose exec app bin/bundler-audit
+docker compose exec app bin/importmap audit
+docker compose exec app bundle exec rubocop
 ```
 
 ## API Endpoints Overview
@@ -82,6 +92,70 @@ See `docs/openapi.yaml` for the full OpenAPI 3.0 spec.
 | View team requests | No | Direct reports | All |
 | Approve / Deny | No | Direct reports | All |
 
+## Manual Verification Steps
+
+Use these steps to verify each core feature of the application. All seed accounts use password **`password123`**.
+
+### 1. Authentication
+
+| Step | Action | Expected |
+|------|--------|----------|
+| 1a | Visit http://localhost:3000 | Redirects to sign-in page (centered card, Tailwind styled) |
+| 1b | Sign in as `admin@timeoff.dev` | Redirects to Dashboard; nav shows "Alice Admin" with Admin badge |
+| 1c | Click "Sign out" | Returns to sign-in page |
+| 1d | Sign in as `mgr.eng@timeoff.dev` | Dashboard shows "Approvals" in nav |
+| 1e | Sign in as `dev1@timeoff.dev` | Dashboard does not show "Approvals" in nav |
+| 1f | Click the eye icon on the password field | Password text toggles between hidden and visible |
+
+### 2. Dashboard (Role-Specific Content)
+
+| Step | Action | Expected |
+|------|--------|----------|
+| 2a | As `dev1@timeoff.dev` | Shows name, department (Engineering), manager (Bob Builder) |
+| 2b | As `mgr.eng@timeoff.dev` | Shows "Pending Approvals" section with approve/deny buttons |
+| 2c | As `admin@timeoff.dev` | Shows all org-wide pending approvals |
+
+### 3. Time-Off Request CRUD
+
+| Step | Action | Expected |
+|------|--------|----------|
+| 3a | As employee, click "My Requests" | List of own requests with status badges (amber/green/red) |
+| 3b | Click "New Request" | Form with type dropdown, date pickers, reason textarea |
+| 3c | Select a start date | End date min updates to match; picker opens to the same month |
+| 3d | Submit with valid future dates | Redirects to show page with "successfully created" notice |
+| 3e | Click "Edit" on a pending request | Edit form renders with existing values |
+| 3f | Click "Cancel Request" and confirm | Request deleted; redirects to index |
+
+### 4. Validation (Sad Paths)
+
+| Step | Action | Expected |
+|------|--------|----------|
+| 4a | Create request with yesterday's start date | "cannot be in the past" error |
+| 4b | Create request with end date before start | "must be on or after start date" error |
+| 4c | Create request overlapping an existing one | "overlaps" error |
+
+### 5. Approval Workflow
+
+| Step | Action | Expected |
+|------|--------|----------|
+| 5a | As `mgr.eng@timeoff.dev`, click "Approvals" | Pending requests from Engineering direct reports |
+| 5b | Click "Approve" | Redirects with "approved" notice; request removed from queue |
+| 5c | As `admin@timeoff.dev`, go to Approvals | Shows all pending requests across departments |
+| 5d | Approve or deny any request | Status updates accordingly |
+
+### 6. Authorization
+
+| Step | Action | Expected |
+|------|--------|----------|
+| 6a | As employee, visit `/approvals` directly | Redirected with "not authorized" alert |
+| 6b | As employee, visit another employee's request by URL | Redirected with "not authorized" alert |
+
+### 7. API & Docs
+
+| Step | Action | Expected |
+|------|--------|----------|
+| 7a | Visit http://localhost:3000/api-docs | Interactive Swagger UI with all endpoints |
+
 ## Where AI-Assisted Coding Was Most Useful
 
 AI (Claude via Cursor) was used throughout development. The areas where it delivered the most leverage:
@@ -103,7 +177,7 @@ Manual effort was concentrated on:
 - **Annual allowance enforcement is stubbed**: The `TimeOffType.default_allowance` field exists and the `AllowanceGuard` concern provides a hook, but balance tracking and enforcement are not fully implemented.
 - **No pagination**: API list endpoints return all scoped records without pagination or cursor-based paging.
 - **No Sidekiq Web UI auth**: The Sidekiq dashboard is not mounted or protected in production.
-- **No CI pipeline customization**: The generated `.github/workflows/ci.yml` is the Rails default and has not been tailored for this project's Docker-based test strategy.
+- **CI runs outside Docker**: The `.github/workflows/ci.yml` runs brakeman, rubocop, and security audits directly in the GitHub Actions runner, not inside Docker.
 
 ## Future Improvements
 

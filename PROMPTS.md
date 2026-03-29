@@ -1298,3 +1298,23 @@ All prompts below were issued in Cursor (IDE) using Claude as the backing model.
 - Tool: Cursor + Claude
 - Purpose: Updated PROMPTS.md to include all prompts from session 3 (prompts 20–24), documenting the Tailwind redesign, comprehensive testing, linting, and this metadata update.
 - Date: 2026-03-29
+
+### Prompt 25 — UI Alignment Fixes + Password Toggle
+- Tool: Cursor + Claude
+- Purpose: Fixed "Pending Approvals" table alignment (wrapped button_to forms in flexbox), added password visibility toggle via password_toggle Stimulus controller with eye icons on all Devise password fields.
+- Date: 2026-03-29
+
+### Prompt 26 — Date Sync Controller + Cursor Pointer
+- Tool: Cursor + Claude
+- Purpose: Created date_sync Stimulus controller to propagate start_date to end_date's min attribute and auto-fill end_date value. Added global cursor:pointer CSS rule in Tailwind base layer for all interactive elements. Added related test assertions.
+- Date: 2026-03-29
+
+### Prompt 27 — Fix GitHub CI Failures
+- Tool: Cursor + Claude (GitHub MCP)
+- Purpose: Diagnosed and fixed CI failures for scan_js, lint, and scan_ruby jobs. Pinned actions/checkout to v4, added explicit ruby-version to setup-ruby steps, added generic ruby platform to Gemfile.lock, and cleaned bundler-audit.yml placeholder.
+- Date: 2026-03-29
+
+### Prompt 28 — Update README + PROMPTS + Manual Verification Steps
+- Tool: Cursor + Claude
+- Purpose: Updated README.md to reflect current tech stack (Tailwind CSS + Hotwire instead of Bootstrap), added local CI check commands, added comprehensive manual verification steps for the team covering authentication, dashboard, CRUD, validations, approval workflow, authorization, and API docs. Updated PROMPTS.md with prompts 25–28.
+- Date: 2026-03-29
