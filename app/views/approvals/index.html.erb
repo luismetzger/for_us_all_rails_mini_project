@@ -26,9 +26,11 @@
             <td class="px-6 py-4 text-sm text-slate-600"><%= req.start_date.strftime("%b %d") %> — <%= req.end_date.strftime("%b %d") %></td>
             <td class="px-6 py-4 text-sm text-slate-600"><%= req.duration_days %></td>
             <td class="px-6 py-4 text-sm text-slate-500 max-w-[150px] truncate"><%= req.reason %></td>
-            <td class="px-6 py-4 text-right space-x-2">
-              <%= button_to "Approve", approve_approval_path(req), method: :post, class: "inline-flex items-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500" %>
-              <%= button_to "Deny", deny_approval_path(req), method: :post, class: "inline-flex items-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500" %>
+            <td class="px-6 py-4">
+              <div class="flex items-center justify-end gap-2">
+                <%= button_to "Approve", approve_approval_path(req), method: :post, class: "inline-flex items-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500" %>
+                <%= button_to "Deny", deny_approval_path(req), method: :post, class: "inline-flex items-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500" %>
+              </div>
             </td>
           </tr>
         <% end %>
