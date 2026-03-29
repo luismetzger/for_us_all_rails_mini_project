@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  username: <%= ENV.fetch("DB_USERNAME", "timeoff") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "timeoff") %>
+
+development:
+  <<: *default
+  database: timeoff_development
+
+test:
+  <<: *default
+  database: timeoff_test
+
+production:
+  <<: *default
+  database: timeoff_production
+  username: timeoff
+  password: <%= ENV["TIMEOFF_DATABASE_PASSWORD"] %>
